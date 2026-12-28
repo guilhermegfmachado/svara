@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { TUNINGS, barreChordMap, diatonicRole } from '../data/tunings.js'
 import styles from './TuningsPage.module.css'
 
-const CATEGORIES = ['Standard', 'Modified Standard', 'Open Major', 'Open Minor', 'Modal', 'International', 'Alternative']
+const CATEGORIES = ['Standard', 'Modified Standard', 'Open Major', 'Open Minor', 'Modal', 'Extended Range', 'International', 'Alternative']
 
 function StringDisplay({ strings }) {
   return (

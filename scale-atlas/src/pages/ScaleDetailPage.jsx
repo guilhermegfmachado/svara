@@ -3,6 +3,8 @@ import { useEffect, useState, useCallback } from 'react'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 import PianoKeyboard from '../components/visualizations/PianoKeyboard.jsx'
 import GuitarFretboard from '../components/visualizations/GuitarFretboard.jsx'
+import TuningPicker from '../components/TuningPicker.jsx'
+import { useTuning } from '../hooks/useTuning.js'
 import IntervalDiagram from '../components/visualizations/IntervalDiagram.jsx'
 import StaffNotation from '../components/visualizations/StaffNotation.jsx'
 import ViolinFingerboard from '../components/visualizations/ViolinFingerboard.jsx'
@@ -20,6 +22,7 @@ export default function ScaleDetailPage({ scales }) {
   const scale = scales.find(s => s.id === id)
   const { isFavorite, toggleFavorite } = useFavorites()
   const { addViewed } = useRecentlyViewed()
+  const { tuning, tuningId, setTuningId, customMidi, setCustomMidi } = useTuning()
   const [activeView, setActiveView] = useState('Piano')
   const [rootNote, setRootNote] = useState('C')
   const [copied, setCopied] = useState(false)
@@ -124,7 +127,19 @@ export default function ScaleDetailPage({ scales }) {
               </div>
               <div className={styles.vizPanel}>
                 {activeView === 'Piano' && <PianoKeyboard scale={scale} rootNote={rootNote} />}
-                {activeView === 'Fretboard' && <GuitarFretboard scale={scale} rootNote={rootNote} />}
+                {activeView === 'Fretboard' && (
+                  <div className={styles.fretboardView}>
+                    <TuningPicker
+                      tuning={tuning}
+                      tuningId={tuningId}
+                      setTuningId={setTuningId}
+                      customMidi={customMidi}
+                      setCustomMidi={setCustomMidi}
+                      compact
+                    />
+                    <GuitarFretboard scale={scale} rootNote={rootNote} tuningMidi={tuning.midi} />
+                  </div>
+                )}
                 {activeView === 'Violin' && <ViolinFingerboard scale={scale} rootNote={rootNote} />}
                 {activeView === 'Interval' && <IntervalDiagram scale={scale} />}
                 {activeView === 'Staff' && <StaffNotation scale={scale} />}

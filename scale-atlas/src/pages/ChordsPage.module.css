@@ -98,7 +98,8 @@
   cursor: pointer;
 }
 
-.noteBtn:hover {
+/* :not() keeps hover from overriding the active state (higher specificity). */
+.noteBtn:not(.noteBtnActive):hover {
   border-color: var(--accent);
   color: var(--accent);
 }

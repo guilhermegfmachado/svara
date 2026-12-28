@@ -1,45 +1,39 @@
-.wrapper {
-  overflow-x: auto;
-}
+.wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .fretboard {
-  display: flex;
-  flex-direction: column;
-  min-width: 440px;
+  min-width: 520px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #2d1b0e;
+  padding: 0.35rem 0;
 }
 
-.stringLabels {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-}
+.stringRow { display: flex; align-items: center; }
 
 .stringLabel {
-  font-size: 0.65rem;
-  color: #aaa;
+  flex: 0 0 34px;
+  text-align: center;
+  font-size: 0.62rem;
+  font-family: monospace;
+  color: #c0a060;
+  letter-spacing: 0.02em;
 }
 
 .frets {
-  padding: 0.25rem 0;
-}
-
-.string {
   display: grid;
   grid-template-columns: repeat(13, 1fr);
   position: relative;
-  height: 28px;
+  height: 30px;
   align-items: center;
+  flex: 1;
 }
 
+/* Thickness is set inline: wound low strings read heavier than plain highs. */
 .stringLine {
   position: absolute;
   left: 0;
   right: 0;
-  height: 2px;
   background: linear-gradient(90deg, #c0a060, #8a6020);
   z-index: 0;
 }
@@ -50,45 +44,56 @@
   justify-content: center;
   height: 100%;
   border-right: 2px solid #4a3020;
-  z-index: 1;
   position: relative;
+  z-index: 1;
 }
 
-.fretCell:first-child {
-  border-right: 3px solid #8a6020;
-}
+.nutCell { border-right: 3px solid #d8c8a0; }
 
 .dot {
-  width: 14px;
-  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.85;
+  background: #ded5c4;
+  color: #2d1b0e;
+  font-size: 0.56rem;
+  font-weight: 700;
+  font-family: var(--font);
+  letter-spacing: -0.02em;
   z-index: 2;
 }
 
-.rootDot {
-  background: #f59e0b;
-  opacity: 1;
-}
+.rootDot { background: var(--accent); color: #fff; }
 
 .fretNumbers {
   display: grid;
   grid-template-columns: repeat(13, 1fr);
-  background: #1a0e06;
-  padding: 2px 0;
+  flex: 1;
+  padding-top: 2px;
 }
 
 .fretNumCell {
   text-align: center;
   font-size: 0.6rem;
-  color: #888;
+  color: #8a7a62;
   font-family: monospace;
 }
 
+/* Fret markers, as inlays would be on a real neck */
+.marked {
+  color: #2d1b0e;
+  background: #c0a060;
+  border-radius: 999px;
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+
 .note {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin-top: 0.5rem;
-  font-style: italic;
+  line-height: 1.5;
 }

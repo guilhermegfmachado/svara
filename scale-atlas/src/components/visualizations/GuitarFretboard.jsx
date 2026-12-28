@@ -1,61 +1,71 @@
 import { intervalsToSemitones } from '../../utils/scaleUtils.js'
+import { CHROMATIC, midiToName } from '../../utils/tuningUtils.js'
 import styles from './GuitarFretboard.module.css'
 
-// Standard guitar tuning: E2 A2 D3 G3 B3 E4 (MIDI: 40 45 50 55 59 64)
-const OPEN_NOTES = [64, 59, 55, 50, 45, 40] // high to low
-const STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E']
-const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
 const FRET_COUNT = 13
+const INLAYS = new Set([3, 5, 7, 9])   // single dots
+const DOUBLE_INLAY = 12                // double dot at the octave
+const STANDARD = [40, 45, 50, 55, 59, 64]
 
-export default function GuitarFretboard({ scale, rootNote = 'C' }) {
-  const rootIdx = NOTE_NAMES.indexOf(rootNote)
+/**
+ * Scale positions on a fretboard of any tuning and string count.
+ * `tuningMidi` runs low -> high; strings render high on top, as a player sees them.
+ */
+export default function GuitarFretboard({ scale, rootNote = 'C', tuningMidi = STANDARD }) {
+  const rootIdx = CHROMATIC.indexOf(rootNote)
   const semitones = new Set(intervalsToSemitones(scale.intervalFormula))
 
-  function isInScale(midi) {
-    return semitones.has((midi - rootIdx + 120) % 12)
-  }
+  const isInScale = midi => semitones.has((midi - rootIdx + 120) % 12)
+  const isRoot = midi => midi % 12 === ((rootIdx % 12) + 12) % 12
 
-  function isRoot(midi) {
-    return (midi % 12) === rootIdx % 12
-  }
+  const highToLow = [...tuningMidi].reverse()
 
   return (
     <div className={styles.wrapper}>
       <div className={styles.fretboard}>
-        <div className={styles.stringLabels}>
-          {STRING_LABELS.map(l => (
-            <div key={l} className={styles.stringLabel}>{l}</div>
-          ))}
-        </div>
-
-        <div className={styles.frets}>
-          {OPEN_NOTES.map((open, stringIdx) => (
-            <div key={stringIdx} className={styles.string}>
-              <div className={styles.stringLine} />
+        {highToLow.map((open, i) => (
+          <div key={i} className={styles.stringRow}>
+            <div className={styles.stringLabel}>{midiToName(open)}</div>
+            <div className={styles.frets}>
+              <div
+                className={styles.stringLine}
+                style={{ height: `${1 + (i / Math.max(1, highToLow.length - 1)) * 2.2}px` }}
+              />
               {Array.from({ length: FRET_COUNT }, (_, fret) => {
                 const midi = open + fret
                 const inScale = isInScale(midi)
-                const root = isRoot(midi)
                 return (
-                  <div key={fret} className={styles.fretCell}>
+                  <div key={fret} className={`${styles.fretCell} ${fret === 0 ? styles.nutCell : ''}`}>
                     {inScale && (
-                      <div className={`${styles.dot} ${root ? styles.rootDot : ''}`} />
+                      <div className={`${styles.dot} ${isRoot(midi) ? styles.rootDot : ''}`}>
+                        {CHROMATIC[midi % 12]}
+                      </div>
                     )}
                   </div>
                 )
               })}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
 
-        <div className={styles.fretNumbers}>
-          <div className={styles.fretNumCell}>0</div>
-          {Array.from({ length: FRET_COUNT - 1 }, (_, i) => (
-            <div key={i + 1} className={styles.fretNumCell}>{i + 1}</div>
-          ))}
+        <div className={styles.stringRow}>
+          <div className={styles.stringLabel} />
+          <div className={styles.fretNumbers}>
+            {Array.from({ length: FRET_COUNT }, (_, fret) => (
+              <div key={fret} className={styles.fretNumCell}>
+                <span className={INLAYS.has(fret) || fret === DOUBLE_INLAY ? styles.marked : ''}>
+                  {fret}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <p className={styles.note}>Root = {rootNote} · Amber = root · Purple = scale tones</p>
+
+      <p className={styles.note}>
+        Root <strong>{rootNote}</strong> in orange · scale tones in grey ·
+        {' '}{tuningMidi.length} strings, {tuningMidi.map(midiToName).join(' ')}
+      </p>
     </div>
   )
 }

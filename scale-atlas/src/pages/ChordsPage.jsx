@@ -1,31 +1,23 @@
 import { useState, useMemo, useEffect } from 'react'
-import { TUNINGS } from '../data/tunings.js'
 import { findVoicings, voicingToMidi, CHORD_TYPES, NOTE_NAMES } from '../utils/chordUtils.js'
 import { strumMidiNotes, stopAll } from '../utils/audioUtils.js'
+import { useTuning } from '../hooks/useTuning.js'
+import TuningPicker from '../components/TuningPicker.jsx'
 import ChordDiagram from '../components/visualizations/ChordDiagram.jsx'
 import styles from './ChordsPage.module.css'
-
-const ALL_TUNINGS = TUNINGS
-const STANDARD = ALL_TUNINGS.find(t => t.id === 'standard') || ALL_TUNINGS[0]
 
 const CHORD_GROUPS = CHORD_TYPES.reduce((acc, c) => {
   ;(acc[c.group] = acc[c.group] || []).push(c)
   return acc
 }, {})
 
-const BY_CATEGORY = ALL_TUNINGS.reduce((acc, t) => {
-  ;(acc[t.category] = acc[t.category] || []).push(t)
-  return acc
-}, {})
-
 export default function ChordsPage({ embedded = false }) {
-  const [tuningId, setTuningId] = useState('standard')
+  const { tuning, tuningId, setTuningId, customMidi, setCustomMidi } = useTuning()
   const [rootIdx, setRootIdx] = useState(0)
   const [chordTypeId, setChordTypeId] = useState('maj')
   const [playing, setPlaying] = useState(false)
   const [activeVoicing, setActiveVoicing] = useState(0)
 
-  const tuning = ALL_TUNINGS.find(t => t.id === tuningId) || STANDARD
   const chordType = CHORD_TYPES.find(c => c.id === chordTypeId) || CHORD_TYPES[0]
 
   const voicings = useMemo(
@@ -64,24 +56,13 @@ export default function ChordsPage({ embedded = false }) {
           {/* Tuning */}
           <div className={styles.controlGroup}>
             <label className={styles.controlLabel}>Tuning</label>
-            <select
-              className={styles.select}
-              value={tuningId}
-              onChange={e => setTuningId(e.target.value)}
-            >
-              {Object.entries(BY_CATEGORY).map(([cat, tunings]) => (
-                <optgroup key={cat} label={cat}>
-                  {tunings.map(t => (
-                    <option key={t.id} value={t.id}>{t.name}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <div className={styles.tuningStrings}>
-              {tuning.strings.map((s, i) => (
-                <span key={i} className={styles.openNote}>{s.replace(/\d/, '')}</span>
-              ))}
-            </div>
+            <TuningPicker
+              tuning={tuning}
+              tuningId={tuningId}
+              setTuningId={setTuningId}
+              customMidi={customMidi}
+              setCustomMidi={setCustomMidi}
+            />
           </div>
 
           {/* Root */}

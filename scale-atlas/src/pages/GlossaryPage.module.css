@@ -227,9 +227,8 @@
 }
 
 .modeBtn + .modeBtn { border-left: 1px solid var(--border); }
-.modeBtn:hover { color: var(--accent); }
+.modeBtn:not(.modeActive):hover { color: var(--accent); }
 .modeActive { background: var(--accent); color: #fff; font-weight: 600; }
-.modeActive:hover { color: #fff; }
 
 /* ── A–Z jump bar ── */
 .azBar {

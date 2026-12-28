@@ -505,3 +505,11 @@
     padding: 0.75rem;
   }
 }
+
+/* Fretboard view carries its own tuning control */
+.fretboardView {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}

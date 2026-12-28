@@ -1,0 +1,167 @@
+.wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-family: var(--font);
+  max-width: 100%;
+  flex: 0 1 320px;
+}
+
+.notes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+
+.note {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--tag-bg);
+  color: var(--text-muted);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+}
+
+.editBtn, .resetBtn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+  text-decoration: underline;
+}
+
+.editBtn:hover, .resetBtn:hover { color: var(--accent-hover); }
+
+/* ── Editor ── */
+.editor {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.editorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.editorLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.counts { display: flex; gap: 0.25rem; }
+
+.countBtn {
+  min-width: 34px;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+/* :not() keeps hover from overriding the active state — a bare .countBtn:hover
+   has higher specificity than .countActive and would win regardless of order. */
+.countBtn:not(.countActive):hover { border-color: var(--accent); color: var(--accent); }
+
+.countActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.resetBtn { margin-left: auto; }
+
+/* ── Per-string controls ── */
+.strings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stringCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  min-width: 62px;
+}
+
+.stringNum {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.stringNote {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.nudge { display: flex; gap: 0.15rem; }
+
+.nudge button {
+  width: 24px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.nudge button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nudge button:disabled { opacity: 0.3; cursor: default; }
+
+.hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .select { flex: 1 1 100%; }
+  .resetBtn { margin-left: 0; }
+  .stringCard { min-width: 56px; }
+}
