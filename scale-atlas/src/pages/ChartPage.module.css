@@ -1,0 +1,212 @@
+.page { display: flex; flex-direction: column; gap: 1.75rem; }
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.roots { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+.rootBtn {
+  min-width: 40px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+/* :not() so hover can't override the selected state (higher specificity) */
+.rootBtn:not(.rootActive):hover { border-color: var(--accent); color: var(--accent); }
+
+.rootActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.scaleRow { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
+.select {
+  flex: 0 1 300px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-family: var(--font);
+}
+
+.toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.toggleBtn {
+  padding: 0.42rem 0.8rem;
+  background: var(--bg);
+  border: none;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.toggleBtn + .toggleBtn { border-left: 1px solid var(--border); }
+.toggleBtn:not(.toggleActive):hover { color: var(--accent); }
+.toggleActive { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* ── Section heads ── */
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.count {
+  font-family: var(--font);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.moreLink, .hint { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; }
+.moreLink { color: var(--accent); }
+.moreLink:hover { text-decoration: underline; }
+
+.scaleSection { min-width: 0; }
+
+/* ── Chord grid: the whole key at once ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 0.6rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.card:disabled { cursor: default; opacity: 0.55; }
+
+.cardPlaying {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.numeral {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.chordName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cardNotes {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.noShape {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1.75rem 0;
+  line-height: 1.4;
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 560px) {
+  .sectionTitle { font-size: 1.25rem; }
+  .select { flex: 1 1 100%; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
+}
+
+/* Chords substituted because the scale isn't tertian */
+.fitted {
+  border-bottom: 1px dotted var(--text-muted);
+}
+
+.footnote {
+  margin-top: 1rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 44rem;
+}

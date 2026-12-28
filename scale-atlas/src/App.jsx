@@ -41,7 +41,7 @@ export default function App() {
             <Route path="/tunings" element={<GuitarPage scales={scales} defaultTab="tunings" />} />
             <Route path="/rhythms" element={<RhythmsPage scales={scales} />} />
             <Route path="/glossary" element={<GlossaryPage scales={scales} />} />
-            <Route path="/chords" element={<GuitarPage scales={scales} />} />
+            <Route path="/chords" element={<GuitarPage scales={scales} defaultTab="chords" />} />
           </Routes>
         </Suspense>
       </div>
